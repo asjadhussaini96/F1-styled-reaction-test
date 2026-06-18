@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 Reaction Time</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ── LOGIN ── -->
+  <div class="screen active" id="login">
+    <div class="logo">F1 Reaction Lab</div>
+    <div class="login-title">How fast are<br>your <span>reflexes?</span></div>
+    <div class="login-sub">Enter your email to track your times</div>
+    <div class="input-wrap">
+      <input type="email" id="email-input" placeholder="your@email.com" autocomplete="email" />
+      <button class="btn-red" onclick="handleLogin()">GO</button>
+    </div>
+  </div>
+
+  <!-- ── DRIVER SELECT ── -->
+  <div class="screen" id="select">
+    <div class="section-title">Pre-Race</div>
+    <div class="page-title">Choose Your Car</div>
+    <div class="user-tag" id="user-tag"></div>
+    <div class="drivers-grid" id="drivers-grid"></div>
+    <button class="btn-start" id="btn-race" disabled onclick="startRace()">TO THE GRID</button>
+  </div>
+
+  <!-- ── RACE ── -->
+  <div class="screen" id="race" onclick="handleClick()">
+    <div class="track-bg"></div>
+
+    <div class="race-top">
+      <div class="driver-display" id="driver-display"></div>
+      <div class="lights-panel">
+        <div class="light" id="l1"></div>
+        <div class="light" id="l2"></div>
+        <div class="light" id="l3"></div>
+        <div class="lights-sep"></div>
+        <div class="light" id="l4"></div>
+        <div class="light" id="l5"></div>
+      </div>
+    </div>
+
+    <div class="car-area">
+      <svg class="car-svg" id="car-svg" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="attempt-pips" id="pips"></div>
+      <div class="race-instruction" id="race-instr">WAITING FOR LIGHTS…</div>
+    </div>
+
+    <div class="result-flash" id="result-flash">
+      <div class="result-label">REACTION TIME</div>
+      <div class="result-ms" id="result-ms">000</div>
+      <div class="result-label">MILLISECONDS</div>
+      <button class="result-next" id="result-next-btn" onclick="nextAttempt()">NEXT →</button>
+    </div>
+  </div>
+
+  <!-- ── RESULTS ── -->
+  <div class="screen" id="results">
+    <div class="section-title">Race Result</div>
+    <div class="avg-display">
+      <div class="avg-num" id="avg-num">000</div>
+      <div class="avg-unit">ms average</div>
+    </div>
+    <div class="rank-label" id="rank-label"></div>
+    <div class="splits" id="splits"></div>
+    <div class="chart-wrap">
+      <div class="chart-title">YOUR HISTORY</div>
+      <canvas id="history-chart" height="140"></canvas>
+    </div>
+    <div class="btn-row">
+      <button class="btn-outline" onclick="goSelect()">CHANGE DRIVER</button>
+      <button class="btn-red" onclick="startRace()" style="border-radius:4px;padding:12px 28px;font-size:11px;letter-spacing:2px;">RETRY</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

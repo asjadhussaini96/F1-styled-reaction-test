@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #e10600;
+  --red-dim: #7a0300;
+  --gold: #ffd700;
+  --bg: #0a0a0a;
+  --surface: #111;
+  --surface2: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #f0f0f0;
+  --muted: #666;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+/* ── SCREENS ── */
+.screen {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.screen.active { opacity: 1; pointer-events: all; }
+
+/* ── LOGIN ── */
+#login { background: var(--bg); gap: 32px; }
+
+.logo {
+  font-family: 'Orbitron', monospace; font-size: 13px; font-weight: 700;
+  letter-spacing: 6px; color: var(--red); text-transform: uppercase;
+}
+
+.login-title {
+  font-family: 'Orbitron', monospace; font-size: clamp(28px, 5vw, 52px);
+  font-weight: 900; text-align: center; line-height: 1.1;
+}
+.login-title span { color: var(--red); }
+
+.login-sub { color: var(--muted); font-size: 14px; letter-spacing: 1px; }
+
+.input-wrap { display: flex; gap: 0; width: min(380px, 90vw); }
+.input-wrap input {
+  flex: 1; padding: 14px 18px; background: var(--surface);
+  border: 1px solid var(--border); border-right: none;
+  color: var(--text); font-size: 14px; font-family: 'Inter', sans-serif;
+  border-radius: 4px 0 0 4px; outline: none;
+  transition: border-color .2s;
+}
+.input-wrap input:focus { border-color: var(--red); }
+
+.btn-red {
+  padding: 14px 22px; background: var(--red); border: none; color: #fff;
+  font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700;
+  letter-spacing: 2px; cursor: pointer; border-radius: 0 4px 4px 0;
+  transition: background .15s;
+}
+.btn-red:hover { background: #ff1200; }
+
+/* ── DRIVER SELECT ── */
+#select { background: var(--bg); gap: 28px; padding: 24px; overflow-y: auto; }
+
+.section-title {
+  font-family: 'Orbitron', monospace; font-size: 11px;
+  letter-spacing: 4px; color: var(--red); text-transform: uppercase;
+}
+
+.page-title {
+  font-family: 'Orbitron', monospace; font-size: clamp(22px, 4vw, 38px);
+  font-weight: 900; text-align: center;
+}
+
+.user-tag { font-size: 13px; color: var(--muted); }
+.user-tag span { color: var(--text); }
+
+.drivers-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px; width: min(700px, 95vw); max-height: 45vh; overflow-y: auto;
+  padding-right: 4px;
+}
+
+.driver-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 16px 12px; text-align: center;
+  cursor: pointer; transition: border-color .15s, background .15s;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.driver-card:hover { border-color: var(--red); background: var(--surface2); }
+.driver-card.selected { border-color: var(--red); background: #1a0000; }
+
+.car-num { font-family: 'Orbitron', monospace; font-size: 22px; font-weight: 900; }
+.driver-name { font-size: 12px; font-weight: 500; letter-spacing: .5px; }
+.team-name { font-size: 10px; color: var(--muted); }
+.team-dot { width: 8px; height: 8px; border-radius: 50%; margin: 0 auto; }
+
+.btn-start {
+  padding: 16px 48px; background: var(--red); border: none; color: #fff;
+  font-family: 'Orbitron', monospace; font-size: 13px; font-weight: 700;
+  letter-spacing: 3px; cursor: pointer; border-radius: 4px;
+  transition: background .15s, transform .1s;
+}
+.btn-start:hover { background: #ff1200; transform: scale(1.02); }
+.btn-start:disabled { background: #333; color: #555; cursor: default; transform: none; }
+
+/* ── RACE ── */
+#race {
+  background: #000;
+  cursor: pointer;
+  user-select: none;
+  flex-direction: column;
+  gap: 0;
+}
+
+.track-bg {
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,.015) 60px, rgba(255,255,255,.015) 61px),
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,.015) 60px, rgba(255,255,255,.015) 61px),
+    radial-gradient(ellipse at 50% 70%, #0d0d0d 0%, #000 70%);
+}
+
+.race-top {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 40px; gap: 12px;
+}
+
+.driver-display {
+  font-family: 'Orbitron', monospace; font-size: 11px; letter-spacing: 4px;
+  color: var(--muted); text-transform: uppercase;
+}
+.driver-display strong { color: var(--text); }
+
+/* Lights panel */
+.lights-panel {
+  background: rgba(10,10,10,.92);
+  border: 1px solid #222;
+  border-radius: 10px;
+  padding: 20px 32px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: 0 4px 40px rgba(0,0,0,.8);
+  position: relative; z-index: 2;
+  margin-top: 20px;
+}
+
+.light {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--red-dim);
+  box-shadow: 0 0 6px rgba(0,0,0,.8);
+  transition: background .05s, box-shadow .05s;
+  position: relative;
+}
+.light.on {
+  background: var(--red);
+  box-shadow: 0 0 18px 6px rgba(225,6,0,.7), 0 0 40px 10px rgba(225,6,0,.3);
+}
+.light::after {
+  content: ''; position: absolute; inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.25), transparent 70%);
+}
+
+.lights-sep { width: 1px; height: 30px; background: #2a2a2a; }
+
+/* Car SVG area */
+.car-area {
+  position: relative; z-index: 2;
+  margin-top: 32px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+
+.car-svg { width: min(340px, 80vw); filter: drop-shadow(0 8px 24px rgba(0,0,0,.8)); }
+
+.race-instruction {
+  font-family: 'Orbitron', monospace; font-size: 11px; letter-spacing: 3px;
+  color: var(--muted); text-transform: uppercase; margin-top: 20px;
+  transition: opacity .3s;
+  position: relative; z-index: 2;
+}
+
+.attempt-pips { display: flex; gap: 8px; position: relative; z-index: 2; margin-top: 8px; }
+.pip { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--muted); background: transparent; }
+.pip.done { background: var(--gold); border-color: var(--gold); }
+.pip.active { border-color: var(--red); }
+
+/* Result flash */
+.result-flash {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.85);
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+}
+.result-flash.show { opacity: 1; pointer-events: all; }
+
+.result-ms {
+  font-family: 'Orbitron', monospace; font-size: clamp(48px, 10vw, 80px);
+  font-weight: 900; color: var(--gold);
+}
+.result-label {
+  font-family: 'Orbitron', monospace; font-size: 11px;
+  letter-spacing: 4px; color: var(--muted);
+}
+.result-next {
+  margin-top: 24px; padding: 12px 32px;
+  background: transparent; border: 1px solid var(--red); color: var(--red);
+  font-family: 'Orbitron', monospace; font-size: 11px; letter-spacing: 3px;
+  cursor: pointer; border-radius: 4px;
+  transition: background .15s, color .15s;
+}
+.result-next:hover { background: var(--red); color: #fff; }
+
+/* ── RESULTS ── */
+#results { background: var(--bg); gap: 28px; padding: 24px; overflow-y: auto; }
+
+.avg-display { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.avg-num {
+  font-family: 'Orbitron', monospace; font-size: clamp(52px, 10vw, 88px);
+  font-weight: 900; line-height: 1;
+}
+.avg-num.green  { color: #00d4aa; }
+.avg-num.yellow { color: var(--gold); }
+.avg-num.red    { color: var(--red); }
+
+.avg-unit { font-family: 'Orbitron', monospace; font-size: 12px; letter-spacing: 4px; color: var(--muted); }
+.rank-label { font-size: 13px; color: var(--muted); text-align: center; }
+.rank-label strong { color: var(--text); }
+
+.splits { display: flex; gap: 20px; }
+.split-item { text-align: center; }
+.split-val { font-family: 'Orbitron', monospace; font-size: 20px; font-weight: 700; }
+.split-lbl { font-size: 10px; color: var(--muted); letter-spacing: 2px; margin-top: 2px; }
+
+.chart-wrap {
+  width: min(560px, 95vw); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 20px;
+}
+.chart-title { font-family: 'Orbitron', monospace; font-size: 10px; letter-spacing: 3px; color: var(--muted); margin-bottom: 16px; }
+
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn-outline {
+  padding: 12px 28px; background: transparent; border: 1px solid var(--border);
+  color: var(--muted); font-family: 'Orbitron', monospace; font-size: 11px;
+  letter-spacing: 2px; cursor: pointer; border-radius: 4px;
+  transition: border-color .15s, color .15s;
+}
+.btn-outline:hover { border-color: var(--text); color: var(--text); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── RESPONSIVE ── */
+@media (max-height: 600px) {
+  .car-area  { margin-top: 12px; }
+  .car-svg   { width: 200px; }
+  .race-top  { padding-top: 16px; }
+}
